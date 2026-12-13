@@ -12,11 +12,20 @@ public class EchoEffect implements AudioEffect {
         if (input == null) {
             throw new IllegalArgumentException("AudioBuffer cannot be null.");
         }
-        AudioBuffer processedBuffer = input.copy();
         int frames = input.getLength();
         int channels = input.getChannels();
         int sampleRate = input.getSampleRate();
-        int delayFrames = (int) Math.round(delaySeconds * sampleRate);
+        double calculatedDelay = delaySeconds * sampleRate;
+        if (!Double.isFinite(calculatedDelay) || calculatedDelay > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("delay is too large.");
+        }
+        long roundedDelay = Math.round(calculatedDelay);
+        if (roundedDelay > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("Rounded delay is out of valid range.");
+        }
+        int delayFrames = (int) roundedDelay;
+        AudioBuffer processedBuffer = input.copy();
+
         for (int frame = 0; frame < frames; frame++) {
             for (int channel = 0; channel < channels; channel++) {
                 float originalSample = input.getSample(frame, channel);
@@ -34,7 +43,7 @@ public class EchoEffect implements AudioEffect {
     }
 
     public void setDelaySeconds(double delaySeconds) {
-        if (!Double.isFinite(delaySeconds) || delaySeconds <= 0) {
+        if (!Double.isFinite(delaySeconds) || delaySeconds <= 0.0) {
             throw new IllegalArgumentException("Delay must be positive and finite.");
         }
         this.delaySeconds = delaySeconds;

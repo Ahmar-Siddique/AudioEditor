@@ -1,41 +1,43 @@
-public class FadeEffect implements AudioEffect{
-	
+public class FadeEffect implements AudioEffect {
 	private boolean fadeIn;
-	
-	public FadeEffect(boolean fadeIn){
-		this.fadeIn=fadeIn;
-	
 
-		}
-	@Override
-	public String getName(){
-		return fadeIn ? "Fade In ":"Fade out";
-
+	public FadeEffect(boolean fadeIn) {
+		this.fadeIn = fadeIn;
 	}
 
 	@Override
-	public AudioBuffer apply(AudioBuffer buffer){
-		int length = buffer.getLength();
-		float[] processedSamples = new float[length];
-		for (int i=0;i<length;i++){
+	public AudioBuffer process(AudioBuffer buffer) {
+		if (buffer == null) {
+			throw new IllegalArgumentException("AudioBuffer cannot be null.");
+		}
+		int frames = buffer.getLength();
+		int channels = buffer.getChannels();
+		int sampleRate = buffer.getSampleRate();
+		AudioBuffer processedBuffer = buffer.copy();
+		if (frames == 1) {
+			return processedBuffer;
+		}
+		for (int frame = 0; frame < frames; frame++) {
 			float gain;
-			if (fadeIn){gain = (float)i/(length-1); }
-			else(gain = 1.0f - (float)i/(length-1); )
-			processedSamples[i]= buffer.getSample(i)* gain;
-
+			if (fadeIn) {
+				gain = (float) frame / (frames - 1);
+			} else {
+				gain = 1.0f - (float) frame / (frames - 1);
+			}
+			for (int channel = 0; channel < channels; channel++) {
+				float sample = buffer.getSample(frame, channel);
+				float processedSample = sample * gain;
+				processedBuffer.setSample(frame, channel, processedSample);
+			}
 		}
-	
-		return new AudioBuffer(processedSamples,,buffer.getChannels());
-
-
+		return processedBuffer;
 	}
 
+	public void setFadeIn(boolean fadeIn) {
+		this.fadeIn = fadeIn;
+	}
 
-
-
-
-
-
-
-
+	public boolean isFadeIn() {
+		return fadeIn;
+	}
 }
