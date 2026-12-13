@@ -1,7 +1,6 @@
 public interface AudioEffect{
 
-	AudioBuffer apply(AudioBuffer buffer);
-	String getName();
+	AudioBuffer process(AudioBuffer input);
 
 
 
