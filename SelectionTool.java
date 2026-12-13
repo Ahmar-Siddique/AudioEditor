@@ -83,15 +83,4 @@ public class SelectionTool{
 		}
 	else{return false;}
 	}
-
-	public static void main(String args[]){
-
-	SelectionTool s = new SelectionTool();
-s.setRange(100, 500, 1000);
-s.clear();
-	System.out.println("reversed: " + s.hasSelection() + " " + s.selectionLength()
-    	+ " " + s.getStart() + " " + s.getEnd());
-	
-	
-	}
 }
