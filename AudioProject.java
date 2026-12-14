@@ -47,4 +47,10 @@ public class AudioProject{
 	effects.clear();	
 	
 	}
+	public void getEffects(){
+
+	return new ArrayList<>(effects);
+
+	}
+
 }
