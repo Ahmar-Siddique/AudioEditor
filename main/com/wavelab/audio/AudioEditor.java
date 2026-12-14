@@ -1,4 +1,4 @@
-
+package com.wavelab.audio;
 public class AudioEditor {
 
     public AudioBuffer trim(AudioBuffer buffer, int start, int end) {
