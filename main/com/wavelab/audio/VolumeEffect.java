@@ -1,4 +1,4 @@
-
+package com.wavelab.audio;
 public class VolumeEffect implements AudioEffect {
 	private double gain;
 
