@@ -1,3 +1,4 @@
+package com.wavelab.audio;
 public class EchoEffect implements AudioEffect {
     private double delaySeconds;
     private double decay;
