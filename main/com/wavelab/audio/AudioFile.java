@@ -1,4 +1,4 @@
-
+package com.wavelab.audio;
 public class AudioFile {
     private String fileName;
     private String filePath;
