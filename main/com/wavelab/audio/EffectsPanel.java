@@ -95,6 +95,10 @@ public class EffectsPanel extends VBox {
         return effectChain;
     }
 
+    public Button getApplyButton() {
+        return applyButton;
+    }
+
     public AudioBuffer processAudio(AudioBuffer input) {
         return effectChain.process(input);
     }
