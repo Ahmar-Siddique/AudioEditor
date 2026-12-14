@@ -1,4 +1,3 @@
-package com.wavelab.audio;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,8 +47,7 @@ public class ProjectController {
         try {
             exporter.exportAudio(project.getProcessed(), path);
             System.out.println("Audio exported successfully.");
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             System.out.println("Error exporting audio.");
         }
     }

@@ -22,15 +22,13 @@ public class EffectsPanel extends VBox {
         effectSelector = new ComboBox<>();
         effectSelector.getItems().addAll("Volume", "Echo", "Fade In", "Fade Out");
         effectSelector.getSelectionModel().selectFirst();
-        parameterContainer = new VBox(8);
+        parameterContainer = new VBox();
         effectList = new ListView<>();
         addButton = new Button("Add Effect");
         removeButton = new Button("Remove Selected");
         applyButton = new Button("Apply Effects");
         getChildren().addAll(new Label("Select Effect"), effectSelector, new Label("Effect Settings"),
                 parameterContainer, addButton, new Label("Applied Effects"), effectList, removeButton, applyButton);
-
-        setSpacing(10);
         updateParameters();
         effectSelector.setOnAction(e -> updateParameters());
         addButton.setOnAction(e -> addSelectedEffect());

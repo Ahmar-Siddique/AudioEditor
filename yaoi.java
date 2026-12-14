@@ -1,6 +1,3 @@
-package com.wavelab.audio;
-
-package com.wavelab.audio;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -35,16 +32,13 @@ public class MainWindow extends Application {
 
             if (path == null || path.trim().length() == 0) {
                 status.setText("Please enter an audio file path.");
-            }
-            else {
+            } else {
                 try {
                     controller.importAudio(path);
                     status.setText("Audio imported successfully.");
-                }
-                catch (IllegalArgumentException ex) {
+                } catch (IllegalArgumentException ex) {
                     status.setText("Import failed: " + ex.getMessage());
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     status.setText("Something went wrong: " + ex.getMessage());
                 }
             }

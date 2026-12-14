@@ -1,4 +1,3 @@
-package com.wavelab.audio;
 
 import java.io.File;
 import java.io.IOException;
@@ -89,23 +88,19 @@ public class ProjectManager {
 
             if (parts[0].equals("VOLUME")) {
                 project.applyEffect(
-                    new VolumeEffect(Double.parseDouble(parts[1]))
-                );
+                        new VolumeEffect(Double.parseDouble(parts[1])));
             }
 
             else if (parts[0].equals("ECHO")) {
                 project.applyEffect(
-                    new EchoEffect(
-                        Double.parseDouble(parts[1]),
-                        Double.parseDouble(parts[2])
-                    )
-                );
+                        new EchoEffect(
+                                Double.parseDouble(parts[1]),
+                                Double.parseDouble(parts[2])));
             }
 
             else if (parts[0].equals("FADE")) {
                 project.applyEffect(
-                    new FadeEffect(Boolean.parseBoolean(parts[1]))
-                );
+                        new FadeEffect(Boolean.parseBoolean(parts[1])));
             }
         }
 

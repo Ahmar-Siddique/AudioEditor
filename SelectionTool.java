@@ -1,87 +1,89 @@
-package com.wavelab.audio;
-public class SelectionTool{
+
+public class SelectionTool {
 
 	private int start;
 	private int end;
 	private boolean hasSelection;
-	
-	
-	public SelectionTool(){
 
-	start=-1;
-	end=-1;
-	hasSelection=false;
+	public SelectionTool() {
+
+		start = -1;
+		end = -1;
+		hasSelection = false;
 	}
 
-	public int getStart(){
+	public int getStart() {
 
 		return start;
 	}
-	public int getEnd(){
+
+	public int getEnd() {
 
 		return end;
 	}
 
+	public void setRange(int a, int b, int totalSamples) {
 
-	public void setRange(int a, int b, int totalSamples){
+		int max, min;
 
-	int max,min;
+		if (a > b) {
 
-	if(a>b){
-
-		max=a;
-		min=b;
+			max = a;
+			min = b;
+		} else {
+			max = b;
+			min = a;
 		}
-	else{
-		max=b;
-		min=a;
-		}
-	
 
-	if(min<0){min=0;}
-	if(max>totalSamples){max=totalSamples;}
-	
-	if(max<=min){
-	
-		clear();
-		return;
+		if (min < 0) {
+			min = 0;
 		}
-	start=min;
-	end=max;
-	hasSelection=true;
-	
-	}
-	public void clear(){
-	
-	start=-1;
-	end=-1;
-	hasSelection=false;
-	}
-	
-	public boolean hasSelection(){
-		
-	return hasSelection;
+		if (max > totalSamples) {
+			max = totalSamples;
+		}
+
+		if (max <= min) {
+
+			clear();
+			return;
+		}
+		start = min;
+		end = max;
+		hasSelection = true;
+
 	}
 
+	public void clear() {
 
-	public int selectionLength(){
-	
-	if (hasSelection==false){
-
-		return 0;
+		start = -1;
+		end = -1;
+		hasSelection = false;
 	}
-	else{
 
-		return end-start;
-		}
-	
+	public boolean hasSelection() {
+
+		return hasSelection;
 	}
-	public boolean containSelection(int sampleIndex){
 
-	if(hasSelection==true && sampleIndex>=start && sampleIndex<end){
+	public int selectionLength() {
 
-		return true;
+		if (hasSelection == false) {
+
+			return 0;
+		} else {
+
+			return end - start;
 		}
-	else{return false;}
+
+	}
+
+	public boolean containSelection(int sampleIndex) {
+
+		if (hasSelection == true && sampleIndex >= start && sampleIndex < end) {
+
+			return true;
+		} else {
+			return false;
+		}
 	}
 }

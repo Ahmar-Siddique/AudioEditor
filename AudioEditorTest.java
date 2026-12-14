@@ -1,4 +1,3 @@
-package com.wavelab.audio;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -23,7 +22,7 @@ public class AudioEditorTest {
             String projectPath = "test-project.wproj";
 
             // AudioBuffer
-            float[] samples = {0.2f, 0.4f, 0.6f, 1.0f};
+            float[] samples = { 0.2f, 0.4f, 0.6f, 1.0f };
             AudioBuffer buffer = new AudioBuffer(samples, 1, 44100);
 
             check("AudioBuffer length", buffer.getLength() == 4);

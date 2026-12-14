@@ -1,9 +1,6 @@
-package com.wavelab.audio;
-public interface AudioEffect{
+
+public interface AudioEffect {
 
 	AudioBuffer process(AudioBuffer input);
-
-
-
 
 }
