@@ -1,4 +1,4 @@
-
+package com.wavelab.audio;
 public class AudioComparison {
 
 	private AudioBuffer original, processed;
