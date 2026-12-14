@@ -1,4 +1,4 @@
-
+package com.wavelab.audio;
 public class FadeEffect implements AudioEffect {
 	private boolean fadeIn;
 
