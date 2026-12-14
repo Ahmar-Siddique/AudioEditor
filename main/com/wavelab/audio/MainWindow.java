@@ -19,6 +19,9 @@ public class MainWindow extends Application {
     private VBox centerPanel;
     private Label message;
     private Button exportButton;
+    private Button zoomInButton;
+    private Button zoomOutButton;
+    private int zoomLevel = 1;
 
     @Override
     public void start(Stage stage) {
@@ -34,7 +37,11 @@ public class MainWindow extends Application {
         exportButton = new Button("Export Audio");
         exportButton.setDisable(true);
         effectsPanel.getApplyButton().setDisable(true);
-        HBox buttonBar = new HBox(10, importButton, exportButton);
+        zoomInButton = new Button("Zoom In");
+        zoomOutButton = new Button("Zoom Out");
+        zoomInButton.setDisable(true);
+        zoomOutButton.setDisable(true);
+        HBox buttonBar = new HBox(10, importButton, exportButton, zoomInButton, zoomOutButton);
 
         centerPanel = new VBox(15, title, message, buttonBar);
         centerPanel.setPadding(new Insets(15));
@@ -42,6 +49,8 @@ public class MainWindow extends Application {
 
         importButton.setOnAction(event -> importAudio());
         exportButton.setOnAction(event -> exportAudio());
+        zoomInButton.setOnAction(event -> zoomIn());
+        zoomOutButton.setOnAction(event -> zoomOut());
         effectsPanel.getApplyButton().setOnAction(event -> applyEffects());
 
         root.setCenter(centerPanel);
@@ -129,6 +138,39 @@ public class MainWindow extends Application {
         waveform = new WaveformView(buffer);
         waveform.drawWaveform();
         centerPanel.getChildren().add(waveform);
+
+        zoomLevel = 1;
+        zoomInButton.setDisable(false);
+        zoomOutButton.setDisable(false);
+    }
+
+    // Doubles the zoom, but stops before there are fewer frames than pixels to draw (the canvas is 800 wide)
+    private void zoomIn() {
+        if (waveform == null) {
+            return;
+        }
+        int nextZoom = zoomLevel * 2;
+        if (project.getProcessed().getLength() / nextZoom < 800) {
+            message.setText("Cannot zoom in any further.");
+            return;
+        }
+        zoomLevel = nextZoom;
+        waveform.setZoomLevel(zoomLevel);
+        message.setText("Zoom: " + zoomLevel + "x (showing the start of the audio)");
+    }
+
+    // Halves the zoom, down to 1x which shows the whole audio
+    private void zoomOut() {
+        if (waveform == null) {
+            return;
+        }
+        if (zoomLevel == 1) {
+            message.setText("Already showing the whole audio.");
+            return;
+        }
+        zoomLevel = zoomLevel / 2;
+        waveform.setZoomLevel(zoomLevel);
+        message.setText("Zoom: " + zoomLevel + "x");
     }
 
     public static void main(String[] args) {
