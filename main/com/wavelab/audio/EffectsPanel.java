@@ -102,4 +102,20 @@ public class EffectsPanel extends VBox {
     public AudioBuffer processAudio(AudioBuffer input) {
         return effectChain.process(input);
     }
+
+    public List<AudioEffect> getEffects() {
+    return new ArrayList<>(panelEffects);
+}
+
+    public void setEffects(List<AudioEffect> effects) {
+        panelEffects.clear();
+        effectChain = new EffectChain();
+        effectList.getItems().clear();
+
+        for (AudioEffect effect : effects) {
+            panelEffects.add(effect);
+            effectChain.addEffect(effect);
+            effectList.getItems().add(effect.getClass().getSimpleName());
+    }
+}
 }
