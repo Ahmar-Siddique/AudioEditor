@@ -41,7 +41,7 @@ public class ProjectManager {
         throw new IllegalArgumentException("Unknown effect");
     }
 
-    private void saveProject(AudioProject project) throws IOException {
+    public void saveProject(AudioProject project) throws IOException {
 
         if (project == null) {
             throw new IllegalArgumentException("Project cannot be null.");
